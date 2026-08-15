@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geo-Portal | Mahiyangana Geo-Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">MAHIYANGANA<span>·</span>GEO</a>
+    <button class="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="places.html">Places</a>
+      <a class="active" href="geoportal.html">Geo-Portal</a>
+      <a href="contact.html">Community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">GEO-PORTAL</p>
+        <h1> Layers of Mahiyangana, mapped.</h1>
+        <p class="lead">
+          Toggle categories, search by name, and inspect each feature's
+          attributes and download GeoJSON data.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="geo-shell">
+        <aside class="geo-panel">
+          <h4>Search</h4>
+          <input id="geo-search" class="geo-search" type="text" placeholder="Type a place name…" />
+
+          <h4>Layers</h4>
+          <label class="layer-row">
+            <input type="checkbox" data-category="heritage" checked />
+            <span class="layer-swatch" style="background:#c9973e"></span>
+            Heritage &amp; religious
+          </label>
+          <label class="layer-row">
+            <input type="checkbox" data-category="civic" checked />
+            <span class="layer-swatch" style="background:#9c4a2b"></span>
+            Civic &amp; infrastructure
+          </label>
+          <label class="layer-row">
+            <input type="checkbox" data-category="health" checked />
+            <span class="layer-swatch" style="background:#3e6e64"></span>
+            Health
+          </label>
+         
+          <label class="layer-row">
+            <input type="checkbox" data-category="nature" checked />
+            <span class="layer-swatch" style="background:#5c8a4a"></span>
+            Nature &amp; water
+          </label>
+
+          <div class="geo-actions">
+            <button id="reset-view" class="btn solid-forest" type="button">Reset view</button>
+            <button id="download-geojson" class="btn primary" type="button">Download GeoJSON</button>
+          </div>
+
+          <dl class="feature-info" id="feature-info">
+            <p class="placeholder">Click any point on the map to see its details here.</p>
+          </dl>
+        </aside>
+
+        <div id="map"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>MAHIYANGANA · GEO</strong><br />
+      <span>A web-based geo-platform for village identity</span>
+    </div>
+    <div class="foot-links">
+      <a href="about.html">About</a>
+      <a href="places.html">Places</a>
+      <a href="geoportal.html">Geo-Portal</a>
+      <a href="contact.html">Community</a>
+    </div>
+    
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/geo.js"></script>
+</body>
+</html>

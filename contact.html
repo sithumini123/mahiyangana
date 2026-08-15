@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community | Mahiyangana Geo-Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">MAHIYANGANA<span>·</span>GEO</a>
+    <button class="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="places.html">Places</a>
+      <a href="geoportal.html">Geo-Portal</a>
+      <a class="active" href="contact.html">Community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">COMMUNITY</p>
+        <h1>Tell us what's missing, or what's working.</h1>
+        <p class="lead">
+          This page is a running conversation about Mahiyangana's places and
+          services. Leave feedback below .
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap contact-grid">
+      <div>
+        <p class="eyebrow">SHARE FEEDBACK</p>
+        <h2 style="color:var(--forest); font-size:1.6rem;">Leave a note for the community</h2>
+
+        <form id="feedback-form">
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Nimal Perera" />
+          </div>
+          <div class="form-field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option>General feedback</option>
+              <option>Places &amp; landmarks</option>
+              <option>Geo-Portal data</option>
+              <option>Roads &amp; infrastructure</option>
+              <option>Suggest a new feature</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Share an idea, correction, or question…" required></textarea>
+          </div>
+          <button class="btn solid-forest" type="submit">Post feedback</button>
+          <div id="form-success" class="form-success">Thanks — your feedback has been added below.</div>
+          
+        </form>
+
+        <div class="social-row" aria-label="Community channels">
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7.5C13 6.4 13.4 6 14.6 6H17V2.2C16.6 2.1 15.3 2 14 2c-3 0-5 1.8-5 5.1V10H6v4h3v8z"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp community">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 016.6 12.6l.5 2-2-.5A8 8 0 1112 4z"/></svg>
+          </a>
+          <a href="#" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6h20v12H2zM2 6l10 7 10-7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      
+       
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>MAHIYANGANA · GEO</strong><br />
+      <span>A web-based geo-platform for village identity</span>
+    </div>
+    <div class="foot-links">
+      <a href="about.html">About</a>
+      <a href="places.html">Places</a>
+      <a href="geoportal.html">Geo-Portal</a>
+      <a href="contact.html">Community</a>
+    </div>
+    <small>Sithumini Jayasundara</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

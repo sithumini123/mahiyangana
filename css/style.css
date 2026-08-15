@@ -1,0 +1,656 @@
+/* ============================================================
+   MAHIYANGANA · VILLAGE IDENTITY GEO-PLATFORM
+   Design tokens
+   ============================================================ */
+:root {
+  /* Colour — drawn from the stupa's gilding, the Wasgamuwa
+     treeline, the Mahaweli river and unglazed clay lamps */
+  --forest: #1f3b2c;
+  --forest-dark: #142720;
+  --gold: #c9973e;
+  --gold-soft: #e3c583;
+  --clay: #9c4a2b;
+  --river: #3e6e64;
+  --parchment: #f1ead8;
+  --parchment-dim: #e7ddc4;
+  --ink: #201c14;
+  --ink-soft: #4a4436;
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Work Sans", "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --max-width: 1180px;
+  --radius: 3px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin: 0 0 0.9em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- layout helpers ---------- */
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.section { padding: clamp(3rem, 7vw, 6rem) 0; }
+
+/* ---------- header / nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+  background: rgba(241, 234, 216, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(32, 28, 20, 0.08);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--forest);
+}
+.brand span { color: var(--gold); margin: 0 2px; }
+
+.nav nav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.nav nav a {
+  text-decoration: none;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  position: relative;
+  padding: 4px 0;
+}
+.nav nav a.active,
+.nav nav a:hover { color: var(--forest); }
+.nav nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .menu { display: block; }
+  .nav nav {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: var(--parchment);
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s var(--ease);
+    border-bottom: 1px solid rgba(32,28,20,0.08);
+  }
+  .nav nav.open { max-height: 320px; }
+  .nav nav a { padding: 0.9rem clamp(1.25rem, 4vw, 3rem); border-top: 1px solid rgba(32,28,20,0.06); }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.85em 1.5em;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn.primary { background: var(--gold); color: var(--forest-dark); }
+.btn.primary:hover { transform: translateY(-2px); background: var(--gold-soft); }
+.btn.ghost { border-color: rgba(241,234,216,0.5); color: var(--parchment); }
+.btn.ghost:hover { background: rgba(241,234,216,0.12); transform: translateY(-2px); }
+.btn.solid-forest { background: var(--forest); color: var(--parchment); }
+.btn.solid-forest:hover { background: var(--forest-dark); transform: translateY(-2px); }
+
+/* ============================================================
+   HERO — signature dagoba-arc motif
+   ============================================================ */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, var(--forest-dark) 0%, var(--forest) 100%);
+  color: var(--parchment);
+  overflow: hidden;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: left; }
+  .hero { min-height: auto; padding: 5rem 0 3rem; }
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  color: var(--parchment);
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold-soft);
+  display: block;
+}
+.hero .lead {
+  max-width: 42ch;
+  color: rgba(241,234,216,0.78);
+  font-size: 1.05rem;
+}
+.hero .actions { display: flex; gap: 0.9rem; margin-top: 1.6rem; flex-wrap: wrap; }
+
+/* the dagoba silhouette — a bell-curve arc, echoed at three scales,
+   drawn once in SVG and re-used as the site's signature shape */
+.dagoba-art { position: relative; z-index: 2; }
+.dagoba-art svg { width: 100%; height: auto; }
+.dagoba-arc { fill: none; stroke: var(--gold-soft); stroke-width: 1.4; opacity: 0.55; }
+.dagoba-fill { fill: var(--gold); opacity: 0.9; }
+.dagoba-glow { fill: var(--gold); opacity: 0.08; }
+
+.hero-bg-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(241,234,216,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.scroll-cue .line {
+  width: 1px; height: 26px;
+  background: rgba(241,234,216,0.5);
+  animation: pulse-line 2.4s var(--ease) infinite;
+}
+@keyframes pulse-line {
+  0%, 100% { transform: scaleY(1); opacity: 0.4; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+
+/* ============================================================
+   INTRO / asymmetric fact strip
+   ============================================================ */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 820px) { .intro { grid-template-columns: 1fr; } }
+
+.intro h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--forest); max-width: 14ch; }
+
+.fact-strip { border-top: 1px solid rgba(32,28,20,0.12); }
+.fact {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(32,28,20,0.12);
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.fact .num {
+  font-family: var(--font-mono);
+  color: var(--clay);
+  font-size: 0.85rem;
+}
+.fact .label { font-weight: 600; color: var(--ink); }
+.fact .sub { color: var(--ink-soft); font-size: 0.9rem; margin: 0.15em 0 0; }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(32,28,20,0.08);
+  border-radius: var(--radius);
+  padding: 2rem 1.7rem;
+  position: relative;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px -20px rgba(32,28,20,0.35); }
+.card .glyph {
+  width: 40px; height: 40px;
+  margin-bottom: 1.1rem;
+  color: var(--clay);
+}
+.card h3 { font-size: 1.25rem; color: var(--forest); }
+.card p { font-size: 0.94rem; }
+.card a.card-link {
+  text-decoration: none;
+  color: var(--clay);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.card a.card-link:hover { color: var(--forest); }
+
+/* ============================================================
+   QUOTE / heritage strip with arc divider
+   ============================================================ */
+.arc-divider { display: block; width: 100%; height: 60px; }
+.arc-divider path { fill: var(--forest-dark); }
+
+.quote {
+  background: var(--forest-dark);
+  color: var(--parchment);
+  text-align: center;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+}
+.quote blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  max-width: 30ch;
+  margin: 0 auto 1rem;
+  color: var(--gold-soft);
+}
+.quote small {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: rgba(241,234,216,0.6);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer.site-footer {
+  background: var(--forest-dark);
+  color: rgba(241,234,216,0.7);
+  padding: 2.4rem clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer.site-footer strong { color: var(--parchment); font-family: var(--font-display); }
+footer.site-footer .foot-links { display: flex; gap: 1.2rem; font-size: 0.85rem; }
+footer.site-footer .foot-links a { text-decoration: none; color: rgba(241,234,216,0.7); }
+footer.site-footer .foot-links a:hover { color: var(--gold-soft); }
+footer.site-footer small { font-family: var(--font-mono); font-size: 0.72rem; }
+
+/* ============================================================
+   INNER PAGE HEADER (about / places / geoportal / contact)
+   ============================================================ */
+.page-head {
+  background: var(--forest);
+  color: var(--parchment);
+  padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+}
+.page-head h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); color: var(--parchment); max-width: 18ch; }
+.page-head p.lead { color: rgba(241,234,216,0.78); max-width: 52ch; }
+.page-head .eyebrow { color: var(--gold-soft); }
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.timeline {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(32,28,20,0.12);
+}
+.timeline .t-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(32,28,20,0.12);
+}
+@media (max-width: 640px) { .timeline .t-row { grid-template-columns: 1fr; gap: 0.3rem; } }
+.timeline .t-when {
+  font-family: var(--font-mono);
+  color: var(--clay);
+  font-size: 0.85rem;
+  padding-top: 0.2rem;
+}
+.timeline .t-what h4 { margin: 0 0 0.3em; color: var(--forest); font-family: var(--font-body); font-weight: 700; font-size: 1.02rem; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+.split.reverse .split-art { order: 2; }
+@media (max-width: 820px) { .split.reverse .split-art { order: 0; } }
+
+.art-panel {
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--forest) 0%, var(--river) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-panel svg { width: 62%; }
+.art-panel.clay { background: linear-gradient(160deg, var(--clay) 0%, #6b3220 100%); }
+.art-panel.gold { background: linear-gradient(160deg, var(--gold) 0%, #8a6423 100%); }
+
+/* ============================================================
+   PLACES PAGE
+   ============================================================ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.filter-bar button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(32,28,20,0.18);
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.filter-bar button.active,
+.filter-bar button:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--parchment);
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.4rem;
+}
+.place-card {
+  background: #fff;
+  border: 1px solid rgba(32,28,20,0.08);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.place-thumb {
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, var(--river), var(--forest));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.place-thumb svg { width: 34%; opacity: 0.85; }
+.place-body { padding: 1.2rem 1.3rem 1.4rem; }
+.place-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.place-body h3 { font-size: 1.08rem; margin: 0.3em 0 0.35em; color: var(--forest); }
+.place-body p { font-size: 0.88rem; margin: 0; }
+
+/* ============================================================
+   GEOPORTAL PAGE
+   ============================================================ */
+.geo-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border: 1px solid rgba(32,28,20,0.12);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+@media (max-width: 900px) { .geo-shell { grid-template-columns: 1fr; } }
+
+.geo-panel {
+  padding: 1.5rem 1.4rem;
+  border-right: 1px solid rgba(32,28,20,0.1);
+  background: #fbf8f1;
+}
+@media (max-width: 900px) { .geo-panel { border-right: none; border-bottom: 1px solid rgba(32,28,20,0.1); } }
+
+.geo-panel h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin: 0 0 0.8rem;
+}
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.layer-row input { accent-color: var(--forest); width: 16px; height: 16px; }
+.layer-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.geo-search {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border: 1px solid rgba(32,28,20,0.18);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  margin-bottom: 1.2rem;
+  background: #fff;
+}
+
+#map {
+  width: 100%;
+  height: 560px;
+  background: var(--parchment-dim);
+}
+
+.geo-actions { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.geo-panel .btn { width: 100%; justify-content: center; font-size: 0.85rem; }
+
+.feature-info {
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px dashed rgba(32,28,20,0.18);
+  font-size: 0.85rem;
+}
+.feature-info dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay); margin-top: 0.6rem; }
+.feature-info dd { margin: 0.15em 0 0; color: var(--ink); }
+.feature-info .placeholder { color: var(--ink-soft); font-style: italic; }
+
+.leaflet-popup-content-wrapper { border-radius: var(--radius); font-family: var(--font-body); }
+.leaflet-popup-content h4 { margin: 0 0 0.2em; font-family: var(--font-body); font-size: 0.95rem; color: var(--forest); }
+.leaflet-popup-content p { margin: 0; font-size: 0.82rem; }
+
+/* ============================================================
+   CONTACT / COMMUNITY PAGE
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.form-field { margin-bottom: 1.2rem; }
+.form-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 0.4em;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75em 0.9em;
+  border: 1px solid rgba(32,28,20,0.2);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  background: #fff;
+  color: var(--ink);
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+
+.comment-list { display: flex; flex-direction: column; gap: 1.1rem; }
+.comment {
+  background: #fff;
+  border: 1px solid rgba(32,28,20,0.08);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.3rem;
+}
+.comment .c-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+.comment .c-name { font-weight: 700; color: var(--forest); font-size: 0.94rem; }
+.comment .c-when { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); }
+.comment p { margin: 0; font-size: 0.9rem; }
+.comment .c-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--river);
+  border: 1px solid var(--river);
+  border-radius: 999px;
+  padding: 0.15em 0.6em;
+}
+
+.social-row { display: flex; gap: 0.8rem; margin-top: 1.6rem; }
+.social-row a {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(32,28,20,0.18);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  color: var(--forest);
+  transition: all 0.2s var(--ease);
+}
+.social-row a:hover { background: var(--forest); color: var(--parchment); }
+
+.form-note {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
+}
+.form-success {
+  display: none;
+  background: rgba(62, 110, 100, 0.12);
+  border: 1px solid var(--river);
+  color: var(--forest-dark);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  margin-top: 1rem;
+}
+.form-success.show { display: block; }
